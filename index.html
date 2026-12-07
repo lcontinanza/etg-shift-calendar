@@ -1,1 +1,2157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ET Group — Service & Support Technical Services Shift Calendar</title>
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    border-width: 0;
+    border-style: solid;
+    border-color: #E2E8F0;
+  }
 
+  html {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #F8FAFC;
+    color: #0F172A;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: #1E293B;
+    color: #FFFFFF;
+  }
+
+  h1, h2, h3, p, ul {
+    margin: 0;
+    padding: 0;
+  }
+
+  ul {
+    list-style: none;
+  }
+
+  button, input, select {
+    font-family: inherit;
+    font-size: 100%;
+    line-height: inherit;
+    color: inherit;
+    margin: 0;
+    padding: 0;
+  }
+
+  button {
+    background-color: transparent;
+    background-image: none;
+  }
+
+  img, svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  /* Custom subtle scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #F1F5F9;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94A3B8;
+  }
+
+  /* Layout & Positioning */
+  .fixed { position: fixed; }
+  .sticky { position: sticky; }
+  .inset-0 { inset: 0; }
+  .top-0 { top: 0; }
+  .bottom-5 { bottom: 1.25rem; }
+  .right-5 { right: 1.25rem; }
+  .z-30 { z-index: 30; }
+  .z-50 { z-index: 50; }
+
+  .block { display: block; }
+  .inline-block { display: inline-block; }
+  .flex { display: flex; }
+  .inline-flex { display: inline-flex; }
+  .grid { display: grid; }
+  .hidden { display: none; }
+
+  .flex-col { flex-direction: column; }
+  .flex-wrap { flex-wrap: wrap; }
+  .items-center { align-items: center; }
+  .items-start { align-items: flex-start; }
+  .justify-between { justify-content: space-between; }
+  .justify-center { justify-content: center; }
+  .justify-end { justify-content: flex-end; }
+  .flex-1 { flex: 1 1 0%; }
+  .shrink-0 { flex-shrink: 0; }
+
+  .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+  .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-cols-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+
+  .gap-1 { gap: 0.25rem; }
+  .gap-1\.5 { gap: 0.375rem; }
+  .gap-2 { gap: 0.5rem; }
+  .gap-2\.5 { gap: 0.625rem; }
+  .gap-3 { gap: 0.75rem; }
+  .gap-4 { gap: 1rem; }
+  .gap-5 { gap: 1.25rem; }
+  .gap-6 { gap: 1.5rem; }
+
+  .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+  .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+  .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+  .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+  .space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.875rem; }
+  .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+
+  /* Sizing & Spacing */
+  .w-full { width: 100%; }
+  .w-auto { width: auto; }
+  .w-px { width: 1px; }
+  .w-2\.5 { width: 0.625rem; }
+  .w-4 { width: 1rem; }
+  .w-5 { width: 1.25rem; }
+  .w-6 { width: 1.5rem; }
+  .h-2\.5 { height: 0.625rem; }
+  .h-4 { height: 1rem; }
+  .h-5 { height: 1.25rem; }
+  .h-6 { height: 1.5rem; }
+  .h-7 { height: 1.75rem; }
+  .h-8 { height: 2rem; }
+  .min-w-0 { min-width: 0; }
+  .min-w-\[185px\] { min-width: 185px; }
+  .min-h-\[145px\] { min-height: 145px; }
+  .max-w-md { max-width: 28rem; }
+  .max-w-\[1800px\] { max-width: 1800px; }
+  .max-h-\[420px\] { max-height: 420px; }
+  .max-h-\[78vh\] { max-height: 78vh; }
+
+  .mx-auto { margin-left: auto; margin-right: auto; }
+  .mx-1 { margin-left: 0.25rem; margin-right: 0.25rem; }
+  .ml-auto { margin-left: auto; }
+  .mt-0\.5 { margin-top: 0.125rem; }
+  .mt-1 { margin-top: 0.25rem; }
+  .mb-1 { margin-bottom: 0.25rem; }
+  .mb-1\.5 { margin-bottom: 0.375rem; }
+  .mb-2 { margin-bottom: 0.5rem; }
+  .mb-3 { margin-bottom: 0.75rem; }
+  .mb-3\.5 { margin-bottom: 0.875rem; }
+
+  .p-0\.5 { padding: 0.125rem; }
+  .p-1 { padding: 0.25rem; }
+  .p-2 { padding: 0.5rem; }
+  .p-3 { padding: 0.75rem; }
+  .p-4 { padding: 1rem; }
+  .p-5 { padding: 1.25rem; }
+  .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+  .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+  .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+  .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+  .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+  .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+  .px-4 { padding-left: 1rem; padding-right: 1rem; }
+  .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .py-0\.2 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+  .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+  .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+  .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+  .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+  .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+  .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+  .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+  .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+  .py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+  .pt-0\.5 { padding-top: 0.125rem; }
+  .pt-1 { padding-top: 0.25rem; }
+  .pb-4 { padding-bottom: 1rem; }
+  .pr-0\.5 { padding-right: 0.125rem; }
+
+  /* Overflow & Visuals */
+  .overflow-hidden { overflow: hidden; }
+  .overflow-y-auto { overflow-y: auto; }
+  .object-contain { object-fit: contain; }
+  .cursor-pointer { cursor: pointer; }
+  .pointer-events-none { pointer-events: none; }
+
+  /* Borders & Radii */
+  .border { border-width: 1px; }
+  .border-2 { border-width: 2px; }
+  .border-b { border-bottom-width: 1px; }
+  .border-t { border-top-width: 1px; }
+  .border-r { border-right-width: 1px; }
+  .rounded { border-radius: 0.25rem; }
+  .rounded-md { border-radius: 0.375rem; }
+  .rounded-lg { border-radius: 0.5rem; }
+  .rounded-xl { border-radius: 0.75rem; }
+  .rounded-full { border-radius: 9999px; }
+
+  /* Colors */
+  .bg-white { background-color: #FFFFFF; }
+  .bg-slate-50 { background-color: #F8FAFC; }
+  .bg-slate-50\/50 { background-color: rgba(248, 250, 252, 0.5); }
+  .bg-slate-50\/75 { background-color: rgba(248, 250, 252, 0.75); }
+  .bg-slate-100 { background-color: #F1F5F9; }
+  .bg-slate-800 { background-color: #1E293B; }
+  .bg-slate-900 { background-color: #0F172A; }
+  .bg-slate-900\/45 { background-color: rgba(15, 23, 42, 0.45); }
+  .bg-red-700 { background-color: #B91C1C; }
+  .bg-blue-50 { background-color: #EFF6FF; }
+  .bg-blue-100\/80 { background-color: rgba(219, 234, 254, 0.8); }
+  .bg-teal-50 { background-color: #F0FDFA; }
+  .bg-teal-100\/80 { background-color: rgba(204, 251, 241, 0.8); }
+  .bg-amber-50\/80 { background-color: rgba(255, 251, 235, 0.8); }
+  .bg-amber-100 { background-color: #FEF3C7; }
+  .bg-amber-400 { background-color: #FBBF24; }
+  .bg-emerald-50 { background-color: #ECFDF5; }
+  .bg-emerald-500 { background-color: #10B981; }
+
+  .border-slate-200 { border-color: #E2E8F0; }
+  .border-slate-300 { border-color: #CBD5E1; }
+  .border-slate-800 { border-color: #1E293B; }
+  .border-slate-900 { border-color: #0F172A; }
+  .border-red-200 { border-color: #FECACA; }
+  .border-blue-200 { border-color: #BFDBFE; }
+  .border-blue-800 { border-color: #1E40AF; }
+  .border-teal-200 { border-color: #99F6E4; }
+  .border-teal-800 { border-color: #115E59; }
+  .border-amber-200\/80 { border-color: rgba(253, 230, 138, 0.8); }
+  .border-emerald-200 { border-color: #A7F3D0; }
+
+  .text-white { color: #FFFFFF; }
+  .text-slate-400 { color: #94A3B8; }
+  .text-slate-500 { color: #64748B; }
+  .text-slate-600 { color: #475569; }
+  .text-slate-700 { color: #334155; }
+  .text-slate-800 { color: #1E293B; }
+  .text-slate-900 { color: #0F172A; }
+  .text-red-700 { color: #B91C1C; }
+  .text-blue-800 { color: #1E40AF; }
+  .text-blue-900 { color: #1E3A8A; }
+  .text-teal-400 { color: #2DD4BF; }
+  .text-teal-800 { color: #115E59; }
+  .text-teal-900 { color: #134E4A; }
+  .text-amber-800 { color: #92400E; }
+  .text-amber-900 { color: #78350F; }
+  .text-emerald-800 { color: #065F46; }
+
+  /* Typography */
+  .text-\[9px\] { font-size: 9px; line-height: 1.25; }
+  .text-\[10px\] { font-size: 10px; line-height: 1.3; }
+  .text-\[11px\] { font-size: 11px; line-height: 1.35; }
+  .text-xs { font-size: 0.75rem; line-height: 1rem; }
+  .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+  .text-base { font-size: 1rem; line-height: 1.5rem; }
+  .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+
+  .font-medium { font-weight: 500; }
+  .font-semibold { font-weight: 600; }
+  .font-bold { font-weight: 700; }
+  .uppercase { text-transform: uppercase; }
+  .italic { font-style: italic; }
+  .underline { text-decoration: underline; }
+  .leading-none { line-height: 1; }
+  .leading-tight { line-height: 1.25; }
+  .leading-snug { line-height: 1.375; }
+  .leading-relaxed { line-height: 1.625; }
+  .tracking-tight { letter-spacing: -0.025em; }
+  .tracking-wide { letter-spacing: 0.025em; }
+  .tracking-wider { letter-spacing: 0.05em; }
+  .text-center { text-align: center; }
+  .text-left { text-align: left; }
+  .truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Shadows, Rings & Transitions */
+  .shadow-2xs { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.04); }
+  .shadow-xs { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
+  .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1); }
+  .shadow-xl { box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); }
+  .ring-1 { box-shadow: 0 0 0 1px #0F172A; }
+  .ring-2 { box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #0F172A; }
+  .scale-110 { transform: scale(1.1); }
+  .opacity-0 { opacity: 0; }
+  .opacity-65 { opacity: 0.65; }
+  .opacity-80 { opacity: 0.8; }
+  .translate-y-3 { transform: translateY(0.75rem); }
+
+  .transition { transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1); }
+  .transition-all { transition: all 200ms cubic-bezier(0.4, 0, 0.2, 1); }
+
+  /* Hover & Focus States */
+  .hover\:bg-slate-50:hover { background-color: #F8FAFC; }
+  .hover\:bg-slate-100:hover { background-color: #F1F5F9; }
+  .hover\:bg-slate-800:hover { background-color: #1E293B; }
+  .hover\:bg-slate-900:hover { background-color: #0F172A; }
+  .hover\:bg-red-50:hover { background-color: #FEF2F2; }
+  .hover\:bg-red-800:hover { background-color: #991B1B; }
+  .hover\:text-slate-700:hover { color: #334155; }
+  .hover\:text-slate-800:hover { color: #1E293B; }
+  .hover\:text-slate-900:hover { color: #0F172A; }
+  .hover\:text-red-700:hover { color: #B91C1C; }
+  .hover\:underline:hover { text-decoration: underline; }
+  .hover\:opacity-100:hover { opacity: 1; }
+  .hover\:shadow-xs:hover { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.06); }
+  .focus\:outline-none:focus { outline: 2px solid transparent; outline-offset: 2px; }
+  .focus\:border-slate-700:focus { border-color: #334155; }
+  .focus\:border-slate-800:focus { border-color: #1E293B; }
+
+  /* Responsive Breakpoints (sm: 640px, md: 768px, lg: 1024px, xl: 1280px) */
+  @media (min-width: 640px) {
+    .sm\:block { display: block; }
+    .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .sm\:h-9 { height: 2.25rem; }
+    .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+  }
+
+  @media (min-width: 768px) {
+    .md\:grid { display: grid; }
+    .md\:hidden { display: none; }
+    .md\:grid-cols-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+    .md\:min-h-\[340px\] { min-height: 340px; }
+  }
+
+  @media (min-width: 1024px) {
+    .lg\:flex-row { flex-direction: row; }
+    .lg\:w-80 { width: 20rem; }
+  }
+
+  @media (min-width: 1280px) {
+    .xl\:w-88 { width: 22rem; }
+  }
+
+  @media print {
+    .no-print { display: none !important; }
+    body {
+      background: #FFFFFF;
+    }
+    .calendar-container {
+      box-shadow: none !important;
+      border: 1px solid #CBD5E1 !important;
+    }
+  }
+</style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-slate-800 selection:text-white">
+
+  <!-- Top Navigation Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-[1800px] mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-4">
+        <img 
+          src="data:image/png;base64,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" 
+          alt="ET Group" 
+          class="h-8 sm:h-9 w-auto object-contain"
+        >
+        <div class="hidden sm:block h-7 w-px bg-slate-300"></div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight leading-tight">
+            Service &amp; Support Technical Services
+          </h1>
+          <p class="text-xs text-slate-500 font-medium">
+            Operations Shift Schedule &amp; Coverage Board
+          </p>
+        </div>
+      </div>
+
+      <!-- Primary Controls -->
+      <div class="flex items-center gap-2.5 flex-wrap no-print">
+        <!-- GitHub Sync Status Badge -->
+        <button 
+          type="button"
+          onclick="openGitHubConfigModal()"
+          id="syncStatusBadge" 
+          class="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-semibold rounded-full border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition cursor-pointer"
+          title="Configure GitHub repository sync"
+        >
+          <span id="syncDot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+          <span id="syncText">Connect GitHub Repo</span>
+        </button>
+
+        <button 
+          onclick="openAutoRotationModal()" 
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-slate-800 text-white hover:bg-slate-900 transition shadow-xs cursor-pointer"
+        >
+          <svg class="w-4 h-4 text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          Auto Shift Rotation
+        </button>
+
+        <button 
+          onclick="exportScheduleJSON()" 
+          class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition cursor-pointer"
+          title="Export schedule data as JSON backup"
+        >
+          Export Backup
+        </button>
+
+        <button 
+          onclick="document.getElementById('importFile').click()" 
+          class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition cursor-pointer"
+          title="Restore schedule from JSON backup"
+        >
+          Import
+        </button>
+        <input type="file" id="importFile" accept=".json" class="hidden" onchange="importScheduleJSON(event)">
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="max-w-[1800px] w-full mx-auto px-4 sm:px-6 py-5 flex-1 flex flex-col lg:flex-row gap-6">
+    
+    <!-- Left Sidebar: Team Roster & Shift Guide -->
+    <aside class="w-full lg:w-80 xl:w-88 shrink-0 flex flex-col gap-5 no-print">
+      
+      <!-- Team Roster Panel -->
+      <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-xs">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Team Roster &amp; Fixed Shifts</h2>
+          <span id="memberCount" class="text-xs font-medium text-slate-400">0 members</span>
+        </div>
+
+        <!-- Add Member Form -->
+        <form onsubmit="addTeamMember(event)" class="space-y-2.5 pb-4 mb-3.5 border-b border-slate-200">
+          <input 
+            type="text" 
+            id="newMemberName" 
+            placeholder="Team member name..." 
+            required 
+            maxlength="36"
+            class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-slate-700 bg-white"
+          >
+          <div class="grid grid-cols-2 gap-2">
+            <select 
+              id="newMemberTeam" 
+              onchange="syncPermanentShiftDropdown('newMemberTeam', 'newMemberPermanentShift')"
+              class="w-full px-2.5 py-1.5 text-xs font-medium border border-slate-300 rounded-lg focus:outline-none focus:border-slate-700 bg-white"
+            >
+              <option value="L1 / L2">L1 / L2 Team</option>
+              <option value="Field">Field Team</option>
+            </select>
+            <select 
+              id="newMemberPermanentShift" 
+              class="w-full px-2.5 py-1.5 text-xs font-medium border border-slate-300 rounded-lg focus:outline-none focus:border-slate-700 bg-white"
+              title="Set a fixed weekday shift or leave as Rotating"
+            >
+              <option value="">Rotating (Flexible)</option>
+              <option value="8am - 4pm">Fixed: 8am – 4pm</option>
+              <option value="9am - 5pm">Fixed: 9am – 5pm</option>
+              <option value="10am - 6pm">Fixed: 10am – 6pm</option>
+              <option value="2pm - 10pm">Fixed: 2pm – 10pm</option>
+            </select>
+          </div>
+          <div class="flex items-center justify-between pt-0.5">
+            <span class="text-[11px] font-medium text-slate-500">Badge Color:</span>
+            <div id="colorSwatches" class="flex items-center gap-1.5 flex-wrap"></div>
+          </div>
+          <button 
+            type="submit" 
+            class="w-full py-1.5 px-3 text-xs font-semibold rounded-lg bg-slate-800 text-white hover:bg-slate-900 transition cursor-pointer"
+          >
+            + Add Team Member
+          </button>
+        </form>
+
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-[11px] text-slate-400">Click name to filter &bull; &#9998; to set fixed shift</span>
+          <button 
+            id="clearMemberFilterBtn" 
+            onclick="setMemberFilter(null)" 
+            class="hidden text-[11px] font-semibold text-slate-700 underline hover:text-slate-900 cursor-pointer"
+          >
+            Show All
+          </button>
+        </div>
+
+        <!-- Grouped Roster List -->
+        <div id="rosterList" class="space-y-3 max-h-[420px] overflow-y-auto pr-0.5"></div>
+      </div>
+
+      <!-- Shift Windows Reference Guide -->
+      <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-xs space-y-3.5">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">Shift Windows Reference</h2>
+        
+        <div>
+          <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-800 border border-blue-200 mb-1.5">
+            L1 / L2 Support Team
+          </span>
+          <div class="flex flex-wrap gap-1.5">
+            <span class="text-xs font-medium px-2 py-1 rounded-md bg-slate-100 text-slate-700 border border-slate-200">8:00 AM – 4:00 PM</span>
+            <span class="text-xs font-medium px-2 py-1 rounded-md bg-slate-100 text-slate-700 border border-slate-200">9:00 AM – 5:00 PM</span>
+            <span class="text-xs font-medium px-2 py-1 rounded-md bg-slate-100 text-slate-700 border border-slate-200">10:00 AM – 6:00 PM</span>
+          </div>
+        </div>
+
+        <div>
+          <span class="inline-block text-[11px] font-bold px-2 py-0.5 rounded bg-teal-50 text-teal-800 border border-teal-200 mb-1.5">
+            Field Service Team
+          </span>
+          <div class="flex flex-wrap gap-1.5 mb-2">
+            <span class="text-xs font-medium px-2 py-1 rounded-md bg-slate-100 text-slate-700 border border-slate-200">8:00 AM – 4:00 PM</span>
+            <span class="text-xs font-medium px-2 py-1 rounded-md bg-slate-100 text-slate-700 border border-slate-200">10:00 AM – 6:00 PM</span>
+          </div>
+          <div class="p-2 rounded-lg bg-amber-50/80 border border-amber-200/80">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-amber-900">2:00 PM – 10:00 PM</span>
+              <span class="text-[10px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">As Needed</span>
+            </div>
+            <p class="text-[11px] text-amber-800 mt-1 leading-snug">
+              Used only when required — excluded from regular auto-rotation (which places 2 on 8–4 &amp; 3 on 10–6).
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- Main Calendar Area -->
+    <main class="flex-1 min-w-0 flex flex-col gap-4">
+      
+      <!-- Calendar Toolbar -->
+      <div class="bg-white border border-slate-200 rounded-xl px-4 py-3 shadow-xs flex flex-wrap items-center justify-between gap-3 no-print">
+        
+        <!-- Date Navigation -->
+        <div class="flex items-center gap-2">
+          <button onclick="navigatePeriod(-1)" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+            &larr; Prev
+          </button>
+          <div id="periodLabel" class="text-base sm:text-lg font-bold text-slate-900 min-w-[185px] text-center">
+            December 2026
+          </div>
+          <button onclick="navigatePeriod(1)" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition cursor-pointer">
+            Next &rarr;
+          </button>
+          <button onclick="goToToday()" class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-slate-50 text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+            Today
+          </button>
+        </div>
+
+        <!-- View Mode & Team Filters -->
+        <div class="flex items-center gap-2 flex-wrap">
+          <!-- Month / Week Toggle -->
+          <div class="inline-flex rounded-lg border border-slate-300 p-0.5 bg-slate-100">
+            <button id="viewMonthBtn" onclick="setViewMode('MONTH')" class="px-2.5 py-1 text-xs font-semibold rounded-md bg-white text-slate-900 shadow-2xs transition cursor-pointer">
+              Month
+            </button>
+            <button id="viewWeekBtn" onclick="setViewMode('WEEK')" class="px-2.5 py-1 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer">
+              Week
+            </button>
+          </div>
+
+          <div class="h-5 w-px bg-slate-200 mx-1 hidden sm:block"></div>
+
+          <!-- Team Filters -->
+          <button onclick="setTeamFilter('ALL', this)" class="filter-chip active px-3 py-1.5 text-xs font-semibold rounded-full border border-slate-800 bg-slate-800 text-white transition cursor-pointer">
+            All Teams
+          </button>
+          <button onclick="setTeamFilter('L1 / L2', this)" class="filter-chip px-3 py-1.5 text-xs font-semibold rounded-full border border-slate-300 bg-white text-slate-600 hover:bg-slate-50 transition cursor-pointer">
+            L1 / L2 Team
+          </button>
+          <button onclick="setTeamFilter('Field', this)" class="filter-chip px-3 py-1.5 text-xs font-semibold rounded-full border border-slate-300 bg-white text-slate-600 hover:bg-slate-50 transition cursor-pointer">
+            Field Team
+          </button>
+        </div>
+      </div>
+
+      <!-- Calendar Grid Container -->
+      <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-xs calendar-container">
+        <!-- Weekday Headers -->
+        <div id="weekdaysHeader" class="hidden md:grid grid-cols-7 bg-slate-100 border-b border-slate-200">
+          <div class="py-2.5 px-2 text-center text-xs font-bold uppercase tracking-wider text-slate-500">Sunday</div>
+          <div class="py-2.5 px-2 text-center text-xs font-bold uppercase tracking-wider text-slate-500">Monday</div>
+          <div class="py-2.5 px-2 text-center text-xs font-bold uppercase tracking-wider text-slate-500">Tuesday</div>
+          <div class="py-2.5 px-2 text-center text-xs font-bold uppercase tracking-wider text-slate-500">Wednesday</div>
+          <div class="py-2.5 px-2 text-center text-xs font-bold uppercase tracking-wider text-slate-500">Thursday</div>
+          <div class="py-2.5 px-2 text-center text-xs font-bold uppercase tracking-wider text-slate-500">Friday</div>
+          <div class="py-2.5 px-2 text-center text-xs font-bold uppercase tracking-wider text-slate-500">Saturday</div>
+        </div>
+
+        <!-- Calendar Days Grid -->
+        <div id="daysGrid" class="grid grid-cols-1 md:grid-cols-7"></div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Shift Assign / Override / Swap Modal -->
+  <div id="shiftModalBackdrop" onclick="if(event.target.id==='shiftModalBackdrop') closeShiftModal()" class="fixed inset-0 bg-slate-900/45 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-xl w-full max-w-md shadow-xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h3 id="modalTitle" class="text-base font-bold text-slate-900">Assign Shift</h3>
+          <p id="modalSubtitle" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+        <button onclick="closeShiftModal()" class="text-slate-400 hover:text-slate-700 text-xl leading-none cursor-pointer">&times;</button>
+      </div>
+
+      <div class="p-5 space-y-4 max-h-[78vh] overflow-y-auto">
+        <input type="hidden" id="modalShiftKey">
+        <input type="hidden" id="modalDateStr">
+        <input type="hidden" id="modalIsPermanentBase">
+
+        <!-- Team Selector -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Team Group</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="optTeamL1" onclick="selectModalTeam('L1 / L2')" class="py-2 px-3 rounded-lg border text-xs font-semibold transition cursor-pointer">
+              L1 / L2 Team
+            </button>
+            <button type="button" id="optTeamField" onclick="selectModalTeam('Field')" class="py-2 px-3 rounded-lg border text-xs font-semibold transition cursor-pointer">
+              Field Team
+            </button>
+          </div>
+        </div>
+
+        <!-- Shift Window Selector -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Shift Window</label>
+          <div id="modalWindowOptions" class="grid grid-cols-2 gap-2"></div>
+        </div>
+
+        <!-- Team Member Selector -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Assigned Team Member</label>
+          <select id="modalMemberSelect" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-slate-800 bg-white"></select>
+        </div>
+
+        <!-- Notes -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Day Note / Coverage Tag (Optional)</label>
+          <input type="text" id="modalNotes" placeholder="e.g., Covering for Jack, Late escalation support..." class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-slate-800">
+        </div>
+
+        <!-- Direct Swap Option -->
+        <div id="swapSection" class="hidden bg-slate-50 border border-slate-200 rounded-lg p-3 space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-600">Swap This Day's Shift</div>
+          <p class="text-xs text-slate-500">Trade this shift with another shift on the calendar:</p>
+          <select id="swapTargetSelect" class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg bg-white"></select>
+          <button type="button" onclick="executeShiftSwap()" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 text-white hover:bg-slate-900 transition cursor-pointer">
+            &#8644; Swap Selected Shifts
+          </button>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2">
+        <button type="button" id="deleteShiftBtn" onclick="removeOrClearDayShift()" class="hidden px-3 py-1.5 text-xs font-semibold rounded-lg border border-red-200 text-red-700 hover:bg-red-50 transition cursor-pointer">
+          Remove from Day
+        </button>
+        <div class="flex items-center gap-2 ml-auto">
+          <button type="button" onclick="closeShiftModal()" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+            Cancel
+          </button>
+          <button type="button" onclick="saveShiftFromModal()" class="px-4 py-1.5 text-xs font-semibold rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition cursor-pointer">
+            Save Shift
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Roster Member Modal (Includes Permanent Shift Forever Option) -->
+  <div id="memberModalBackdrop" onclick="if(event.target.id==='memberModalBackdrop') closeMemberModal()" class="fixed inset-0 bg-slate-900/45 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-xl w-full max-w-md shadow-xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">Edit Roster Member</h3>
+        <button onclick="closeMemberModal()" class="text-slate-400 hover:text-slate-700 text-xl leading-none cursor-pointer">&times;</button>
+      </div>
+      <div class="p-5 space-y-4">
+        <input type="hidden" id="editMemberId">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Name</label>
+          <input type="text" id="editMemberName" maxlength="36" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:border-slate-800">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Team</label>
+          <select id="editMemberTeam" onchange="syncPermanentShiftDropdown('editMemberTeam', 'editMemberPermanentShift')" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white">
+            <option value="L1 / L2">L1 / L2 Team</option>
+            <option value="Field">Field Team</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Fixed Shift (All Weekdays)</label>
+          <select id="editMemberPermanentShift" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white">
+            <option value="">None (Rotating / Flexible)</option>
+            <option value="8am - 4pm">8:00 AM – 4:00 PM (Fixed)</option>
+            <option value="9am - 5pm">9:00 AM – 5:00 PM (Fixed)</option>
+            <option value="10am - 6pm">10:00 AM – 6:00 PM (Fixed)</option>
+            <option value="2pm - 10pm">2:00 PM – 10:00 PM (Fixed)</option>
+          </select>
+          <p class="text-[11px] text-slate-500 mt-1">
+            Setting a fixed shift automatically locks this person onto that shift window across every Monday–Friday on the calendar.
+          </p>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Badge Color</label>
+          <div id="editMemberSwatches" class="flex items-center gap-2 flex-wrap"></div>
+        </div>
+      </div>
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+        <button type="button" onclick="closeMemberModal()" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+          Cancel
+        </button>
+        <button type="button" onclick="saveMemberEdit()" class="px-4 py-1.5 text-xs font-semibold rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition cursor-pointer">
+          Save Changes
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auto Shift Rotation Modal -->
+  <div id="autoRotateModalBackdrop" onclick="if(event.target.id==='autoRotateModalBackdrop') closeAutoRotationModal()" class="fixed inset-0 bg-slate-900/45 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-xl w-full max-w-md shadow-xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">Auto Shift Rotation</h3>
+        <button onclick="closeAutoRotationModal()" class="text-slate-400 hover:text-slate-700 text-xl leading-none cursor-pointer">&times;</button>
+      </div>
+      <div class="p-5 space-y-4">
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Automatically fills regular weekday shift slots in consistent weekly or 2-week blocks independently for each team:
+        </p>
+        <ul class="text-xs text-slate-600 space-y-1.5 bg-slate-50 p-3 rounded-lg border border-slate-200">
+          <li>&bull; <strong>L1 / L2 Team:</strong> Keeps Jack (8–4), Harman (9–5), and Daniel (10–6) locked, and rotates flexible members across <strong class="text-slate-800">8am–4pm</strong>, <strong class="text-slate-800">9am–5pm</strong>, and <strong class="text-slate-800">10am–6pm</strong>.</li>
+          <li>&bull; <strong>Field Team:</strong> Assigns <strong class="text-slate-800">2 technicians on 8am–4pm</strong> and <strong class="text-slate-800">3 technicians on 10am–6pm</strong> for each rotation block.</li>
+          <li>&bull; <strong>Excludes 2pm–10pm:</strong> Only assigned manually when required.</li>
+        </ul>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Rotation Cadence</label>
+          <select id="rotateCadenceSelect" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white">
+            <option value="1">Week-to-Week (Changes every Monday)</option>
+            <option value="2">Every 2 Weeks (Holds same shift for 2 weeks)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Target Period</label>
+          <select id="rotateScopeSelect" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white">
+            <option value="CURRENT_VIEW">Currently Viewed Period (Month / Week)</option>
+            <option value="CURRENT_WEEK">Current Week Only (Mon–Fri)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Team Selection</label>
+          <select id="rotateTeamSelect" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg bg-white">
+            <option value="BOTH">Both Teams (L1/L2 &amp; Field Separately)</option>
+            <option value="L1 / L2">L1 / L2 Team Only</option>
+            <option value="Field">Field Team Only</option>
+          </select>
+        </div>
+
+        <div class="pt-1 border-t border-slate-200 flex items-center justify-between">
+          <span class="text-xs text-slate-500">Need a fresh slate for rotating shifts?</span>
+          <button type="button" onclick="clearNonPermanentShifts()" class="text-xs font-semibold text-red-700 hover:underline cursor-pointer">
+            Clear Rotating Shifts
+          </button>
+        </div>
+      </div>
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+        <button type="button" onclick="closeAutoRotationModal()" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+          Cancel
+        </button>
+        <button type="button" onclick="runAutoShiftRotation()" class="px-4 py-1.5 text-xs font-semibold rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition cursor-pointer">
+          Generate Rotation
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GitHub Repository Sync Settings Modal -->
+  <div id="githubModalBackdrop" onclick="if(event.target.id==='githubModalBackdrop') closeGitHubConfigModal()" class="fixed inset-0 bg-slate-900/45 hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-xl w-full max-w-md shadow-xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">GitHub JSON Storage Settings</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Saves schedule updates directly to a JSON file in your repo</p>
+        </div>
+        <button onclick="closeGitHubConfigModal()" class="text-slate-400 hover:text-slate-700 text-xl leading-none cursor-pointer">&times;</button>
+      </div>
+      <div class="p-5 space-y-3.5 max-h-[78vh] overflow-y-auto">
+        <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1">
+          <p class="font-semibold text-slate-800">How this works:</p>
+          <p>&bull; Everyone viewing your GitHub Pages link automatically reads the latest <strong>schedule.json</strong> from your repo.</p>
+          <p>&bull; Anyone who enters the repo's <strong>Personal Access Token</strong> can save edits directly back to GitHub.</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">GitHub Username / Org</label>
+            <input type="text" id="ghOwnerInput" placeholder="e.g., etgroup-ops" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-slate-800">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Repository Name</label>
+            <input type="text" id="ghRepoInput" placeholder="e.g., etg-shift-calendar" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-slate-800">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Branch</label>
+            <input type="text" id="ghBranchInput" value="main" placeholder="main" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-slate-800">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">JSON File Path</label>
+            <input type="text" id="ghPathInput" value="schedule.json" placeholder="schedule.json" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-slate-800">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">GitHub Personal Access Token (Fine-Grained)</label>
+          <input type="password" id="ghTokenInput" placeholder="github_pat_... or ghp_..." class="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:border-slate-800">
+          <p class="text-[11px] text-slate-500 mt-1">
+            Needs <strong>Contents: Read and write</strong> permission on this repository. Stored locally in your browser.
+          </p>
+        </div>
+
+        <div class="pt-1 flex items-center justify-between">
+          <button type="button" onclick="pullFromGitHub(true)" class="text-xs font-semibold text-blue-800 hover:underline cursor-pointer">
+            &#8635; Refresh Latest from GitHub
+          </button>
+          <button type="button" onclick="disconnectGitHub()" class="text-xs font-semibold text-red-700 hover:underline cursor-pointer">
+            Clear Saved Credentials
+          </button>
+        </div>
+      </div>
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+        <button type="button" onclick="closeGitHubConfigModal()" class="px-3.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+          Cancel
+        </button>
+        <button type="button" onclick="saveGitHubConfig()" class="px-4 py-1.5 text-xs font-semibold rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition cursor-pointer">
+          Connect &amp; Sync
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white px-4 py-2.5 rounded-lg text-xs font-medium shadow-lg opacity-0 translate-y-3 pointer-events-none transition-all duration-200 z-50"></div>
+
+  <script>
+    // --- Shift Window Definitions ---
+    // Regular shifts used in daily weekday rotation per team
+    const REGULAR_TEAM_WINDOWS = {
+      "L1 / L2": ["8am - 4pm", "9am - 5pm", "10am - 6pm"],
+      "Field": ["8am - 4pm", "10am - 6pm"]
+    };
+
+    // All selectable windows per team in manual assignment modal (includes on-demand 2pm - 10pm)
+    const TEAM_WINDOWS = {
+      "L1 / L2": ["8am - 4pm", "9am - 5pm", "10am - 6pm", "2pm - 10pm"],
+      "Field": ["8am - 4pm", "10am - 6pm", "2pm - 10pm"]
+    };
+
+    // Understated corporate palette
+    const PALETTE = [
+      "#1E3A8A", // Deep Navy
+      "#0F766E", // Slate Teal
+      "#991B1B", // ET Crimson
+      "#4338CA", // Indigo
+      "#B45309", // Warm Amber
+      "#15803D", // Forest Green
+      "#6D28D9", // Royal Violet
+      "#0369A1", // Steel Blue
+      "#334155", // Charcoal Slate
+      "#BE185D"  // Berry
+    ];
+
+    // Default Pre-Configured Roster
+    const DEFAULT_MEMBERS = [
+      { id: "m_jack", name: "Jack", team: "L1 / L2", color: "#1E3A8A", permanentShift: "8am - 4pm" },
+      { id: "m_harman", name: "Harman", team: "L1 / L2", color: "#0369A1", permanentShift: "9am - 5pm" },
+      { id: "m_daniel", name: "Daniel", team: "L1 / L2", color: "#4338CA", permanentShift: "10am - 6pm" },
+      { id: "m_mikev", name: "Mike V", team: "L1 / L2", color: "#6D28D9", permanentShift: "" },
+      { id: "m_jason", name: "Jason", team: "Field", color: "#0F766E", permanentShift: "" },
+      { id: "m_mitch", name: "Mitch", team: "Field", color: "#15803D", permanentShift: "" },
+      { id: "m_tony", name: "Tony", team: "Field", color: "#B45309", permanentShift: "" },
+      { id: "m_victor", name: "Victor", team: "Field", color: "#991B1B", permanentShift: "" },
+      { id: "m_suveen", name: "Suveen", team: "Field", color: "#334155", permanentShift: "" }
+    ];
+
+    // --- GitHub JSON Storage Configuration ---
+    // Optional: Hardcode your owner/repo here so anyone visiting GitHub Pages auto-loads schedule.json immediately
+    const DEFAULT_GH_CONFIG = {
+      owner: "",
+      repo: "",
+      branch: "main",
+      path: "schedule.json",
+      token: ""
+    };
+
+    const GH_STORAGE_KEY = "etg_github_sync_config_v1";
+    const LOCAL_STATE_KEY = "etg_shift_calendar_local_v1";
+
+    let ghConfig = loadGitHubConfig();
+    let currentFileSha = null;
+    let isSavingToGitHub = false;
+    let pendingSaveQueued = false;
+
+    // --- Application State ---
+    let state = loadLocalState();
+
+    let currentYear = 2026;
+    let currentMonth = 11; // December 2026
+    let currentWeekAnchor = new Date(2026, 11, 7);
+    let viewMode = "MONTH"; // "MONTH" or "WEEK"
+    let teamFilter = "ALL";
+    let memberFilterId = null;
+    let selectedNewColor = PALETTE[0];
+    let editMemberColor = PALETTE[0];
+    let modalSelectedTeam = "L1 / L2";
+    let modalSelectedWindow = "8am - 4pm";
+
+    function loadGitHubConfig() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(GH_STORAGE_KEY) || "null");
+        const merged = { ...DEFAULT_GH_CONFIG, ...(saved || {}) };
+
+        // Auto-detect owner & repo if hosted on *.github.io/<repo>/
+        if (!merged.owner && window.location.hostname.endsWith(".github.io")) {
+          merged.owner = window.location.hostname.replace(".github.io", "");
+          const pathParts = window.location.pathname.split("/").filter(Boolean);
+          if (pathParts.length > 0 && !merged.repo) {
+            merged.repo = pathParts[0];
+          }
+        }
+        return merged;
+      } catch (e) {
+        return { ...DEFAULT_GH_CONFIG };
+      }
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(LOCAL_STATE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.members) && Array.isArray(parsed.overrides)) {
+            return parsed;
+          }
+        }
+      } catch (e) {
+        console.warn("Local cache read warning:", e);
+      }
+      return {
+        members: JSON.parse(JSON.stringify(DEFAULT_MEMBERS)),
+        overrides: []
+      };
+    }
+
+    // --- Sync Status UI Helper ---
+    function updateSyncStatus(status, label) {
+      const badge = document.getElementById("syncStatusBadge");
+      const dot = document.getElementById("syncDot");
+      const text = document.getElementById("syncText");
+      if (!badge || !dot || !text) return;
+
+      text.textContent = label;
+      if (status === "LIVE") {
+        badge.className = "inline-flex items-center gap-2 px-3 py-1.5 text-xs font-semibold rounded-full border border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-slate-100 transition cursor-pointer";
+        dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-500";
+      } else if (status === "READONLY") {
+        badge.className = "inline-flex items-center gap-2 px-3 py-1.5 text-xs font-semibold rounded-full border border-blue-200 bg-blue-50 text-blue-800 hover:bg-slate-100 transition cursor-pointer";
+        dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-500";
+      } else if (status === "SAVING") {
+        badge.className = "inline-flex items-center gap-2 px-3 py-1.5 text-xs font-semibold rounded-full border border-amber-200/80 bg-amber-50/80 text-amber-800 transition cursor-pointer";
+        dot.className = "w-2.5 h-2.5 rounded-full bg-amber-400";
+      } else {
+        badge.className = "inline-flex items-center gap-2 px-3 py-1.5 text-xs font-semibold rounded-full border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition cursor-pointer";
+        dot.className = "w-2.5 h-2.5 rounded-full bg-amber-400";
+      }
+    }
+
+    // --- GitHub Modal & API Helpers ---
+    function openGitHubConfigModal() {
+      document.getElementById("ghOwnerInput").value = ghConfig.owner || "";
+      document.getElementById("ghRepoInput").value = ghConfig.repo || "";
+      document.getElementById("ghBranchInput").value = ghConfig.branch || "main";
+      document.getElementById("ghPathInput").value = ghConfig.path || "schedule.json";
+      document.getElementById("ghTokenInput").value = ghConfig.token || "";
+      document.getElementById("githubModalBackdrop").classList.remove("hidden");
+      document.getElementById("githubModalBackdrop").classList.add("flex");
+    }
+
+    function closeGitHubConfigModal() {
+      document.getElementById("githubModalBackdrop").classList.add("hidden");
+      document.getElementById("githubModalBackdrop").classList.remove("flex");
+    }
+
+    async function saveGitHubConfig() {
+      ghConfig = {
+        owner: document.getElementById("ghOwnerInput").value.trim(),
+        repo: document.getElementById("ghRepoInput").value.trim(),
+        branch: document.getElementById("ghBranchInput").value.trim() || "main",
+        path: document.getElementById("ghPathInput").value.trim() || "schedule.json",
+        token: document.getElementById("ghTokenInput").value.trim()
+      };
+      localStorage.setItem(GH_STORAGE_KEY, JSON.stringify(ghConfig));
+      closeGitHubConfigModal();
+
+      if (!ghConfig.owner || !ghConfig.repo) {
+        updateSyncStatus("OFFLINE", "Connect GitHub Repo");
+        showToast("Enter both GitHub username and repository name");
+        return;
+      }
+
+      const found = await pullFromGitHub(false);
+      if (!found && ghConfig.token) {
+        // Initialize schedule.json in the repo for the first time
+        await saveState();
+      }
+    }
+
+    function disconnectGitHub() {
+      localStorage.removeItem(GH_STORAGE_KEY);
+      ghConfig = loadGitHubConfig();
+      ghConfig.token = "";
+      currentFileSha = null;
+      closeGitHubConfigModal();
+      updateSyncStatus("OFFLINE", "Connect GitHub Repo");
+      showToast("Cleared saved GitHub credentials");
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) {
+        bin += String.fromCharCode(bytes[i]);
+      }
+      return btoa(bin);
+    }
+
+    function base64ToUtf8(b64) {
+      const bin = atob(b64.replace(/\s/g, ""));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) {
+        bytes[i] = bin.charCodeAt(i);
+      }
+      return new TextDecoder().decode(bytes);
+    }
+
+    async function pullFromGitHub(notifyUser = false) {
+      if (!ghConfig.owner || !ghConfig.repo) {
+        updateSyncStatus("OFFLINE", "Connect GitHub Repo");
+        return false;
+      }
+
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(ghConfig.owner)}/${encodeURIComponent(ghConfig.repo)}/contents/${ghConfig.path}?ref=${encodeURIComponent(ghConfig.branch || "main")}`;
+      const headers = { Accept: "application/vnd.github+json" };
+      if (ghConfig.token) {
+        headers.Authorization = `Bearer ${ghConfig.token}`;
+      }
+
+      try {
+        const res = await fetch(apiUrl, { headers, cache: "no-store" });
+        if (res.status === 404) {
+          currentFileSha = null;
+          updateSyncStatus(
+            ghConfig.token ? "LIVE" : "OFFLINE",
+            ghConfig.token ? "Ready (Will Create schedule.json)" : "schedule.json Not Found"
+          );
+          if (notifyUser) showToast("schedule.json not found in repo yet");
+          return false;
+        }
+        if (!res.ok) {
+          throw new Error(`GitHub API ${res.status}`);
+        }
+
+        const data = await res.json();
+        currentFileSha = data.sha;
+        const decodedText = base64ToUtf8(data.content);
+        const parsed = JSON.parse(decodedText);
+
+        if (Array.isArray(parsed.members) && Array.isArray(parsed.overrides)) {
+          state = parsed;
+          localStorage.setItem(LOCAL_STATE_KEY, JSON.stringify(state));
+          renderRoster();
+          renderCalendar();
+        }
+
+        updateSyncStatus(
+          ghConfig.token ? "LIVE" : "READONLY",
+          ghConfig.token ? "GitHub Synced (Read/Write)" : "GitHub Loaded (View Only)"
+        );
+        if (notifyUser) showToast("Loaded latest schedule from GitHub");
+        return true;
+      } catch (err) {
+        console.error("GitHub pull error:", err);
+        updateSyncStatus("OFFLINE", "GitHub Sync Error");
+        if (notifyUser) showToast("Could not fetch schedule.json from GitHub");
+        return false;
+      }
+    }
+
+    // --- Initialization ---
+    async function init() {
+      const today = new Date();
+      if (today.getFullYear() >= 2026) {
+        currentYear = today.getFullYear();
+        currentMonth = today.getMonth();
+        currentWeekAnchor = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      }
+
+      syncPermanentShiftDropdown("newMemberTeam", "newMemberPermanentShift");
+      renderColorSwatches();
+      renderRoster();
+      renderCalendar();
+
+      if (ghConfig.owner && ghConfig.repo) {
+        await pullFromGitHub(false);
+      } else {
+        updateSyncStatus("OFFLINE", "Connect GitHub Repo");
+      }
+    }
+
+    async function saveState() {
+      // Always persist locally immediately
+      try {
+        localStorage.setItem(LOCAL_STATE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn("Local save warning:", e);
+      }
+
+      if (!ghConfig.owner || !ghConfig.repo || !ghConfig.token) {
+        updateSyncStatus("OFFLINE", "Local Only (Add Token to Sync)");
+        return;
+      }
+
+      if (isSavingToGitHub) {
+        pendingSaveQueued = true;
+        return;
+      }
+
+      isSavingToGitHub = true;
+      updateSyncStatus("SAVING", "Committing to GitHub...");
+
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(ghConfig.owner)}/${encodeURIComponent(ghConfig.repo)}/contents/${ghConfig.path}`;
+      const headers = {
+        Accept: "application/vnd.github+json",
+        Authorization: `Bearer ${ghConfig.token}`,
+        "Content-Type": "application/json"
+      };
+
+      try {
+        // Fetch latest SHA right before writing to prevent merge conflicts
+        const checkRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(ghConfig.branch || "main")}`, {
+          headers,
+          cache: "no-store"
+        });
+        if (checkRes.ok) {
+          const existing = await checkRes.json();
+          currentFileSha = existing.sha;
+        }
+
+        const payload = {
+          message: `Update shift schedule (${new Date().toLocaleString()})`,
+          content: utf8ToBase64(JSON.stringify(state, null, 2)),
+          branch: ghConfig.branch || "main"
+        };
+        if (currentFileSha) {
+          payload.sha = currentFileSha;
+        }
+
+        const putRes = await fetch(apiUrl, {
+          method: "PUT",
+          headers,
+          body: JSON.stringify(payload)
+        });
+
+        if (!putRes.ok) {
+          const errData = await putRes.json().catch(() => ({}));
+          throw new Error(errData.message || `HTTP ${putRes.status}`);
+        }
+
+        const result = await putRes.json();
+        if (result.content && result.content.sha) {
+          currentFileSha = result.content.sha;
+        }
+        updateSyncStatus("LIVE", "Saved to GitHub");
+      } catch (err) {
+        console.error("GitHub commit failed:", err);
+        updateSyncStatus("OFFLINE", "GitHub Save Failed");
+        showToast("GitHub save failed: " + err.message);
+      } finally {
+        isSavingToGitHub = false;
+        if (pendingSaveQueued) {
+          pendingSaveQueued = false;
+          saveState();
+        }
+      }
+    }
+
+    function syncPermanentShiftDropdown(teamSelectId, shiftSelectId) {
+      const team = document.getElementById(teamSelectId).value;
+      const shiftSelect = document.getElementById(shiftSelectId);
+      const currentVal = shiftSelect.value;
+      const validWindows = TEAM_WINDOWS[team] || TEAM_WINDOWS["L1 / L2"];
+
+      shiftSelect.innerHTML = `<option value="">Rotating (Flexible)</option>` +
+        validWindows.map(win => `<option value="${win}">Fixed: ${win}</option>`).join("");
+
+      if (validWindows.includes(currentVal)) {
+        shiftSelect.value = currentVal;
+      } else {
+        shiftSelect.value = "";
+      }
+    }
+
+    // --- Color Swatches & Roster Management ---
+    function renderColorSwatches() {
+      const container = document.getElementById("colorSwatches");
+      container.innerHTML = PALETTE.map(color => `
+        <button 
+          type="button" 
+          onclick="selectNewColor('${color}')" 
+          style="background-color: ${color};"
+          class="w-4 h-4 rounded-full transition cursor-pointer ${selectedNewColor === color ? 'ring-2 ring-offset-1 ring-slate-900 scale-110' : 'opacity-80 hover:opacity-100'}"
+        ></button>
+      `).join("");
+    }
+
+    function selectNewColor(color) {
+      selectedNewColor = color;
+      renderColorSwatches();
+    }
+
+    function renderEditMemberSwatches() {
+      const container = document.getElementById("editMemberSwatches");
+      container.innerHTML = PALETTE.map(color => `
+        <button 
+          type="button" 
+          onclick="selectEditMemberColor('${color}')" 
+          style="background-color: ${color};"
+          class="w-5 h-5 rounded-full transition cursor-pointer ${editMemberColor === color ? 'ring-2 ring-offset-1 ring-slate-900 scale-110' : 'opacity-80 hover:opacity-100'}"
+        ></button>
+      `).join("");
+    }
+
+    function selectEditMemberColor(color) {
+      editMemberColor = color;
+      renderEditMemberSwatches();
+    }
+
+    function addTeamMember(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById("newMemberName");
+      const teamSelect = document.getElementById("newMemberTeam");
+      const permSelect = document.getElementById("newMemberPermanentShift");
+      const name = nameInput.value.trim();
+      if (!name) return;
+
+      state.members.push({
+        id: "m_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        name,
+        team: teamSelect.value,
+        color: selectedNewColor,
+        permanentShift: permSelect.value || ""
+      });
+
+      nameInput.value = "";
+      permSelect.value = "";
+      const nextIndex = (PALETTE.indexOf(selectedNewColor) + 1) % PALETTE.length;
+      selectedNewColor = PALETTE[nextIndex];
+      renderColorSwatches();
+
+      saveState();
+      renderRoster();
+      renderCalendar();
+      showToast(`Added ${name} to ${teamSelect.value} Team`);
+    }
+
+    function openEditMemberModal(memberId) {
+      const m = state.members.find(x => x.id === memberId);
+      if (!m) return;
+      document.getElementById("editMemberId").value = m.id;
+      document.getElementById("editMemberName").value = m.name;
+      document.getElementById("editMemberTeam").value = m.team;
+      syncPermanentShiftDropdown("editMemberTeam", "editMemberPermanentShift");
+      document.getElementById("editMemberPermanentShift").value = m.permanentShift || "";
+      editMemberColor = m.color;
+      renderEditMemberSwatches();
+
+      const backdrop = document.getElementById("memberModalBackdrop");
+      backdrop.classList.remove("hidden");
+      backdrop.classList.add("flex");
+    }
+
+    function closeMemberModal() {
+      const backdrop = document.getElementById("memberModalBackdrop");
+      backdrop.classList.add("hidden");
+      backdrop.classList.remove("flex");
+    }
+
+    function saveMemberEdit() {
+      const id = document.getElementById("editMemberId").value;
+      const name = document.getElementById("editMemberName").value.trim();
+      const team = document.getElementById("editMemberTeam").value;
+      const permanentShift = document.getElementById("editMemberPermanentShift").value || "";
+      if (!name) return;
+
+      const idx = state.members.findIndex(x => x.id === id);
+      if (idx !== -1) {
+        state.members[idx] = { ...state.members[idx], name, team, color: editMemberColor, permanentShift };
+      }
+
+      saveState();
+      closeMemberModal();
+      renderRoster();
+      renderCalendar();
+      showToast(`Updated ${name}${permanentShift ? ` (Fixed: ${permanentShift})` : " (Rotating)"}`);
+    }
+
+    function removeTeamMember(memberId) {
+      const m = state.members.find(x => x.id === memberId);
+      if (!m) return;
+      state.members = state.members.filter(x => x.id !== memberId);
+      state.overrides = state.overrides.filter(s => s.memberId !== memberId);
+      if (memberFilterId === memberId) memberFilterId = null;
+
+      saveState();
+      renderRoster();
+      renderCalendar();
+      showToast(`Removed ${m.name} from roster`);
+    }
+
+    function setMemberFilter(memberId) {
+      memberFilterId = (memberFilterId === memberId) ? null : memberId;
+      renderRoster();
+      renderCalendar();
+    }
+
+    function renderRoster() {
+      const container = document.getElementById("rosterList");
+      const countEl = document.getElementById("memberCount");
+      const clearBtn = document.getElementById("clearMemberFilterBtn");
+
+      countEl.textContent = `${state.members.length} member${state.members.length === 1 ? "" : "s"}`;
+      if (memberFilterId) {
+        clearBtn.classList.remove("hidden");
+      } else {
+        clearBtn.classList.add("hidden");
+      }
+
+      const groups = ["L1 / L2", "Field"];
+      container.innerHTML = groups.map(group => {
+        const members = state.members.filter(m => m.team === group);
+        const badgeStyle = group === "L1 / L2"
+          ? "bg-blue-50 text-blue-800 border-blue-200"
+          : "bg-teal-50 text-teal-800 border-teal-200";
+
+        const itemsHtml = members.length === 0
+          ? `<div class="text-xs text-slate-400 italic py-1 px-2">No members assigned</div>`
+          : members.map(m => {
+              const isSelected = memberFilterId === m.id;
+              const fixedTag = m.permanentShift
+                ? `<span class="text-[10px] font-semibold px-1.5 py-0.2 rounded bg-slate-100 text-slate-600 border border-slate-200">${escapeHtml(m.permanentShift)}</span>`
+                : `<span class="text-[10px] text-slate-400">Rotating</span>`;
+
+              return `
+                <div class="flex items-center justify-between px-2 py-1.5 rounded-lg border transition ${isSelected ? 'bg-slate-800 text-white border-slate-800' : 'bg-white text-slate-800 border-slate-200 hover:bg-slate-50'}">
+                  <button type="button" onclick="setMemberFilter('${m.id}')" class="flex items-center gap-2 text-left flex-1 min-w-0 cursor-pointer">
+                    <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${m.color};"></span>
+                    <div class="min-w-0 flex-1">
+                      <div class="text-xs font-semibold truncate">${escapeHtml(m.name)}</div>
+                      <div class="mt-0.5">${isSelected ? `<span class="text-[10px] opacity-80">${escapeHtml(m.permanentShift || "Rotating")}</span>` : fixedTag}</div>
+                    </div>
+                  </button>
+                  <div class="flex items-center gap-1 shrink-0 ml-1">
+                    <button type="button" onclick="openEditMemberModal('${m.id}')" title="Edit member or fixed shift" class="p-1 text-xs rounded hover:bg-slate-200/50 ${isSelected ? 'text-white' : 'text-slate-400 hover:text-slate-700'} cursor-pointer">&#9998;</button>
+                    <button type="button" onclick="removeTeamMember('${m.id}')" title="Remove member" class="p-1 text-xs rounded hover:bg-red-100/60 ${isSelected ? 'text-white' : 'text-slate-400 hover:text-red-700'} cursor-pointer">&times;</button>
+                  </div>
+                </div>
+              `;
+            }).join("");
+
+        return `
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded border ${badgeStyle}">${group} Team</span>
+              <span class="text-[11px] text-slate-400">${members.length}</span>
+            </div>
+            <div class="space-y-1.5">${itemsHtml}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // --- Date & Effective Shift Resolution ---
+    function formatDateKey(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function parseDateKey(dateStr) {
+      const [y, m, d] = dateStr.split("-").map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function formatDisplayDate(dateStr) {
+      const dt = parseDateKey(dateStr);
+      return dt.toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric", year: "numeric" });
+    }
+
+    function getStartOfWeek(dateObj) {
+      const d = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+      d.setDate(d.getDate() - d.getDay()); // Sunday
+      return d;
+    }
+
+    function getEffectiveShiftsForDate(dateStr) {
+      const dt = parseDateKey(dateStr);
+      const dayOfWeek = dt.getDay(); // 0 = Sun, 6 = Sat
+      const isWeekday = dayOfWeek >= 1 && dayOfWeek <= 5;
+      const dayOverrides = state.overrides.filter(o => o.date === dateStr);
+      const result = [];
+
+      // 1. Apply fixed weekday shifts unless explicitly overridden or removed for this date
+      if (isWeekday) {
+        state.members.forEach(m => {
+          if (!m.permanentShift) return;
+          const overrideForMember = dayOverrides.find(o => o.memberId === m.id);
+          if (overrideForMember) {
+            if (!overrideForMember.removed) {
+              result.push({
+                key: overrideForMember.id,
+                date: dateStr,
+                memberId: m.id,
+                team: overrideForMember.team || m.team,
+                window: overrideForMember.window,
+                notes: overrideForMember.notes || "",
+                isPermanentBase: true,
+                isOverridden: true
+              });
+            }
+          } else {
+            result.push({
+              key: `perm_${m.id}_${dateStr}`,
+              date: dateStr,
+              memberId: m.id,
+              team: m.team,
+              window: m.permanentShift,
+              notes: "",
+              isPermanentBase: true,
+              isOverridden: false
+            });
+          }
+        });
+      }
+
+      // 2. Append any non-permanent / extra assigned shifts on this date
+      dayOverrides.forEach(o => {
+        if (o.removed) return;
+        const member = state.members.find(m => m.id === o.memberId);
+        if (!member) return;
+        if (isWeekday && member.permanentShift) return; // Already handled above
+        result.push({
+          key: o.id,
+          date: dateStr,
+          memberId: o.memberId,
+          team: o.team || member.team,
+          window: o.window,
+          notes: o.notes || "",
+          isPermanentBase: false,
+          isOverridden: false
+        });
+      });
+
+      return result;
+    }
+
+    // --- Navigation & Filtering ---
+    function navigatePeriod(delta) {
+      if (viewMode === "MONTH") {
+        currentMonth += delta;
+        if (currentMonth < 0) {
+          currentMonth = 11;
+          currentYear--;
+        } else if (currentMonth > 11) {
+          currentMonth = 0;
+          currentYear++;
+        }
+        currentWeekAnchor = new Date(currentYear, currentMonth, 1);
+      } else {
+        currentWeekAnchor.setDate(currentWeekAnchor.getDate() + delta * 7);
+        currentYear = currentWeekAnchor.getFullYear();
+        currentMonth = currentWeekAnchor.getMonth();
+      }
+      renderCalendar();
+    }
+
+    function goToToday() {
+      const now = new Date();
+      currentYear = now.getFullYear();
+      currentMonth = now.getMonth();
+      currentWeekAnchor = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      renderCalendar();
+    }
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      const monthBtn = document.getElementById("viewMonthBtn");
+      const weekBtn = document.getElementById("viewWeekBtn");
+
+      if (mode === "MONTH") {
+        monthBtn.className = "px-2.5 py-1 text-xs font-semibold rounded-md bg-white text-slate-900 shadow-2xs transition cursor-pointer";
+        weekBtn.className = "px-2.5 py-1 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer";
+      } else {
+        weekBtn.className = "px-2.5 py-1 text-xs font-semibold rounded-md bg-white text-slate-900 shadow-2xs transition cursor-pointer";
+        monthBtn.className = "px-2.5 py-1 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition cursor-pointer";
+      }
+      renderCalendar();
+    }
+
+    function setTeamFilter(team, btnEl) {
+      teamFilter = team;
+      document.querySelectorAll(".filter-chip").forEach(btn => {
+        btn.className = "filter-chip px-3 py-1.5 text-xs font-semibold rounded-full border border-slate-300 bg-white text-slate-600 hover:bg-slate-50 transition cursor-pointer";
+      });
+      btnEl.className = "filter-chip active px-3 py-1.5 text-xs font-semibold rounded-full border border-slate-800 bg-slate-800 text-white transition cursor-pointer";
+      renderCalendar();
+    }
+
+    // --- Calendar Grid Rendering ---
+    function renderCalendar() {
+      const grid = document.getElementById("daysGrid");
+      const label = document.getElementById("periodLabel");
+      const todayKey = formatDateKey(new Date());
+      let cells = [];
+
+      if (viewMode === "MONTH") {
+        const firstDay = new Date(currentYear, currentMonth, 1);
+        const startOffset = firstDay.getDay();
+        const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+        const totalCells = Math.ceil((startOffset + daysInMonth) / 7) * 7;
+
+        label.textContent = firstDay.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+
+        for (let i = 0; i < totalCells; i++) {
+          const dt = new Date(currentYear, currentMonth, 1 - startOffset + i);
+          cells.push({
+            date: dt,
+            isCurrentMonth: dt.getMonth() === currentMonth
+          });
+        }
+      } else {
+        const weekStart = getStartOfWeek(currentWeekAnchor);
+        const weekEnd = new Date(weekStart.getFullYear(), weekStart.getMonth(), weekStart.getDate() + 6);
+        const startFmt = weekStart.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+        const endFmt = weekEnd.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+        label.textContent = `${startFmt} – ${endFmt}`;
+
+        for (let i = 0; i < 7; i++) {
+          const dt = new Date(weekStart.getFullYear(), weekStart.getMonth(), weekStart.getDate() + i);
+          cells.push({
+            date: dt,
+            isCurrentMonth: true
+          });
+        }
+      }
+
+      const windowOrder = { "8am - 4pm": 1, "9am - 5pm": 2, "10am - 6pm": 3, "2pm - 10pm": 4 };
+      const minHeightClass = viewMode === "WEEK" ? "min-h-[260px] md:min-h-[340px]" : "min-h-[145px]";
+
+      grid.innerHTML = cells.map(cell => {
+        const dateStr = formatDateKey(cell.date);
+        const isToday = dateStr === todayKey;
+        const isWeekend = cell.date.getDay() === 0 || cell.date.getDay() === 6;
+
+        let dayShifts = getEffectiveShiftsForDate(dateStr);
+        if (teamFilter !== "ALL") {
+          dayShifts = dayShifts.filter(s => s.team === teamFilter);
+        }
+        if (memberFilterId) {
+          dayShifts = dayShifts.filter(s => s.memberId === memberFilterId);
+        }
+
+        // Sort shifts cleanly: L1/L2 first, then Field; chronologically within each team
+        dayShifts.sort((a, b) => {
+          if (a.team !== b.team) return a.team === "L1 / L2" ? -1 : 1;
+          return (windowOrder[a.window] || 99) - (windowOrder[b.window] || 99);
+        });
+
+        const shiftsHtml = dayShifts.map(s => {
+          const member = state.members.find(m => m.id === s.memberId);
+          if (!member) return "";
+          const teamPill = s.team === "L1 / L2"
+            ? `<span class="text-[9px] font-bold uppercase tracking-wide px-1 py-0.2 rounded bg-blue-100/80 text-blue-900">L1/L2</span>`
+            : `<span class="text-[9px] font-bold uppercase tracking-wide px-1 py-0.2 rounded bg-teal-100/80 text-teal-900">Field</span>`;
+
+          const statusTag = s.isOverridden
+            ? `<span class="text-[9px] font-semibold text-amber-800 ml-auto">Edited</span>`
+            : (s.isPermanentBase ? `<span class="text-[9px] text-slate-400 ml-auto">Fixed</span>` : "");
+
+          return `
+            <div 
+              onclick="event.stopPropagation(); openEditShiftModal('${dateStr}', '${s.key}')"
+              style="border-left: 3.5px solid ${member.color};"
+              class="group bg-white hover:bg-slate-50 border border-slate-200 rounded-md px-2 py-1.5 shadow-2xs transition cursor-pointer"
+            >
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-xs font-bold text-slate-900 truncate">${escapeHtml(member.name)}</span>
+                ${teamPill}
+              </div>
+              <div class="flex items-center gap-1 mt-0.5">
+                <span class="text-[11px] font-medium text-slate-600">${escapeHtml(s.window)}</span>
+                ${statusTag}
+              </div>
+              ${s.notes ? `<div class="text-[10px] text-slate-500 truncate mt-0.5 italic">${escapeHtml(s.notes)}</div>` : ""}
+            </div>
+          `;
+        }).join("");
+
+        const cellBg = !cell.isCurrentMonth
+          ? "bg-slate-50/75 opacity-65"
+          : isWeekend
+            ? "bg-slate-50/50"
+            : "bg-white";
+
+        const weekdayMobileLabel = cell.date.toLocaleDateString("en-US", { weekday: "short" });
+
+        return `
+          <div 
+            onclick="openCreateShiftModal('${dateStr}')"
+            class="${cellBg} ${minHeightClass} border-b border-r border-slate-200 p-2 flex flex-col justify-between transition hover:bg-slate-50/90 cursor-pointer"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <div class="flex items-center gap-1.5">
+                  <span class="md:hidden text-[11px] font-bold uppercase text-slate-400">${weekdayMobileLabel}</span>
+                  <span class="inline-flex items-center justify-center w-6 h-6 text-xs font-bold rounded-full ${isToday ? 'bg-red-700 text-white' : 'text-slate-700'}">
+                    ${cell.date.getDate()}
+                  </span>
+                </div>
+                <button 
+                  type="button"
+                  onclick="event.stopPropagation(); openCreateShiftModal('${dateStr}')"
+                  title="Add shift on ${dateStr}"
+                  class="w-5 h-5 rounded text-slate-400 hover:text-slate-800 hover:bg-slate-200/70 flex items-center justify-center text-sm font-bold transition cursor-pointer"
+                >+</button>
+              </div>
+              <div class="space-y-1.5">${shiftsHtml}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // --- Shift Assignment, Override & Swap Modal ---
+    function openCreateShiftModal(dateStr) {
+      document.getElementById("modalTitle").textContent = "Assign Shift";
+      document.getElementById("modalSubtitle").textContent = formatDisplayDate(dateStr);
+      document.getElementById("modalShiftKey").value = "";
+      document.getElementById("modalDateStr").value = dateStr;
+      document.getElementById("modalIsPermanentBase").value = "false";
+      document.getElementById("modalNotes").value = "";
+
+      document.getElementById("deleteShiftBtn").classList.add("hidden");
+      document.getElementById("swapSection").classList.add("hidden");
+
+      const defaultTeam = (teamFilter !== "ALL") ? teamFilter : "L1 / L2";
+      selectModalTeam(defaultTeam);
+
+      const backdrop = document.getElementById("shiftModalBackdrop");
+      backdrop.classList.remove("hidden");
+      backdrop.classList.add("flex");
+    }
+
+    function openEditShiftModal(dateStr, shiftKey) {
+      const effectiveShifts = getEffectiveShiftsForDate(dateStr);
+      const shift = effectiveShifts.find(s => s.key === shiftKey);
+      if (!shift) return;
+
+      document.getElementById("modalTitle").textContent = shift.isPermanentBase ? "Edit / Override Fixed Shift" : "Edit Assigned Shift";
+      document.getElementById("modalSubtitle").textContent = formatDisplayDate(dateStr);
+      document.getElementById("modalShiftKey").value = shift.key;
+      document.getElementById("modalDateStr").value = dateStr;
+      document.getElementById("modalIsPermanentBase").value = shift.isPermanentBase ? "true" : "false";
+      document.getElementById("modalNotes").value = shift.notes || "";
+
+      selectModalTeam(shift.team, shift.window, shift.memberId);
+
+      const delBtn = document.getElementById("deleteShiftBtn");
+      delBtn.classList.remove("hidden");
+      delBtn.textContent = shift.isPermanentBase ? "Mark Off / Remove Day" : "Remove Shift";
+
+      populateSwapCandidates(dateStr, shift.key);
+
+      const backdrop = document.getElementById("shiftModalBackdrop");
+      backdrop.classList.remove("hidden");
+      backdrop.classList.add("flex");
+    }
+
+    function closeShiftModal() {
+      const backdrop = document.getElementById("shiftModalBackdrop");
+      backdrop.classList.add("hidden");
+      backdrop.classList.remove("flex");
+    }
+
+    function selectModalTeam(team, preferredWindow = null, preferredMemberId = null) {
+      modalSelectedTeam = team;
+      const btnL1 = document.getElementById("optTeamL1");
+      const btnField = document.getElementById("optTeamField");
+
+      if (team === "L1 / L2") {
+        btnL1.className = "py-2 px-3 rounded-lg border border-blue-800 bg-blue-50 text-blue-900 text-xs font-bold transition cursor-pointer";
+        btnField.className = "py-2 px-3 rounded-lg border border-slate-300 bg-white text-slate-600 text-xs font-semibold hover:bg-slate-50 transition cursor-pointer";
+      } else {
+        btnField.className = "py-2 px-3 rounded-lg border border-teal-800 bg-teal-50 text-teal-900 text-xs font-bold transition cursor-pointer";
+        btnL1.className = "py-2 px-3 rounded-lg border border-slate-300 bg-white text-slate-600 text-xs font-semibold hover:bg-slate-50 transition cursor-pointer";
+      }
+
+      const windows = TEAM_WINDOWS[team] || TEAM_WINDOWS["L1 / L2"];
+      modalSelectedWindow = (preferredWindow && windows.includes(preferredWindow)) ? preferredWindow : windows[0];
+      renderModalWindowButtons();
+
+      const memberSelect = document.getElementById("modalMemberSelect");
+      const teamMembers = state.members.filter(m => m.team === team);
+      const allSorted = [
+        ...teamMembers,
+        ...state.members.filter(m => m.team !== team)
+      ];
+
+      memberSelect.innerHTML = allSorted.map(m => `
+        <option value="${m.id}">${escapeHtml(m.name)} (${m.team})</option>
+      `).join("");
+
+      if (preferredMemberId) {
+        memberSelect.value = preferredMemberId;
+      } else if (teamMembers.length > 0) {
+        memberSelect.value = teamMembers[0].id;
+      }
+    }
+
+    function renderModalWindowButtons() {
+      const container = document.getElementById("modalWindowOptions");
+      const windows = TEAM_WINDOWS[modalSelectedTeam] || TEAM_WINDOWS["L1 / L2"];
+      container.innerHTML = windows.map(win => {
+        const active = win === modalSelectedWindow;
+        return `
+          <button 
+            type="button" 
+            onclick="modalSelectedWindow='${win}'; renderModalWindowButtons();"
+            class="py-2 px-3 rounded-lg border text-xs font-semibold transition cursor-pointer ${active ? 'border-slate-900 bg-slate-900 text-white' : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'}"
+          >
+            ${win}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function populateSwapCandidates(sourceDateStr, sourceShiftKey) {
+      const swapSection = document.getElementById("swapSection");
+      const select = document.getElementById("swapTargetSelect");
+      const sourceDt = parseDateKey(sourceDateStr);
+      const candidates = [];
+
+      // Look +/- 14 days around source shift for available swap targets
+      for (let offset = -14; offset <= 14; offset++) {
+        const dt = new Date(sourceDt.getFullYear(), sourceDt.getMonth(), sourceDt.getDate() + offset);
+        const dStr = formatDateKey(dt);
+        const shifts = getEffectiveShiftsForDate(dStr);
+        shifts.forEach(s => {
+          if (dStr === sourceDateStr && s.key === sourceShiftKey) return;
+          const m = state.members.find(x => x.id === s.memberId);
+          if (!m) return;
+          candidates.push({
+            value: `${dStr}|${s.key}`,
+            label: `${dt.toLocaleDateString("en-US", { month: "short", day: "numeric" })} — ${m.name} (${s.team}, ${s.window})`
+          });
+        });
+      }
+
+      if (candidates.length === 0) {
+        swapSection.classList.add("hidden");
+        return;
+      }
+
+      select.innerHTML = candidates.map(c => `<option value="${c.value}">${escapeHtml(c.label)}</option>`).join("");
+      swapSection.classList.remove("hidden");
+    }
+
+    function executeShiftSwap() {
+      const sourceDateStr = document.getElementById("modalDateStr").value;
+      const sourceKey = document.getElementById("modalShiftKey").value;
+      const targetVal = document.getElementById("swapTargetSelect").value;
+      if (!targetVal) return;
+
+      const [targetDateStr, targetKey] = targetVal.split("|");
+      const sourceShift = getEffectiveShiftsForDate(sourceDateStr).find(s => s.key === sourceKey);
+      const targetShift = getEffectiveShiftsForDate(targetDateStr).find(s => s.key === targetKey);
+      if (!sourceShift || !targetShift) return;
+
+      const sourceMember = state.members.find(m => m.id === sourceShift.memberId);
+      const targetMember = state.members.find(m => m.id === targetShift.memberId);
+      if (!sourceMember || !targetMember) return;
+
+      // Materialize swapped overrides on both dates
+      upsertDayOverride(sourceDateStr, sourceShift, {
+        memberId: targetMember.id,
+        team: sourceShift.team,
+        window: sourceShift.window,
+        notes: `Swapped with ${sourceMember.name}`
+      });
+
+      upsertDayOverride(targetDateStr, targetShift, {
+        memberId: sourceMember.id,
+        team: targetShift.team,
+        window: targetShift.window,
+        notes: `Swapped with ${targetMember.name}`
+      });
+
+      saveState();
+      closeShiftModal();
+      renderCalendar();
+      showToast(`Swapped ${sourceMember.name} and ${targetMember.name}`);
+    }
+
+    function upsertDayOverride(dateStr, existingEffectiveShift, newData) {
+      // Remove any existing override record matching this shift
+      state.overrides = state.overrides.filter(o => o.id !== existingEffectiveShift.key && !(o.date === dateStr && o.memberId === existingEffectiveShift.memberId));
+
+      // If replacing a permanent base member with someone else, mark original permanent member off for that day
+      if (existingEffectiveShift.isPermanentBase && newData.memberId !== existingEffectiveShift.memberId) {
+        state.overrides.push({
+          id: "ov_off_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+          date: dateStr,
+          memberId: existingEffectiveShift.memberId,
+          removed: true
+        });
+      }
+
+      // Also clear any prior override for the incoming member on that date
+      state.overrides = state.overrides.filter(o => !(o.date === dateStr && o.memberId === newData.memberId));
+
+      state.overrides.push({
+        id: "ov_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        date: dateStr,
+        memberId: newData.memberId,
+        team: newData.team,
+        window: newData.window,
+        notes: newData.notes || "",
+        removed: false
+      });
+    }
+
+    function saveShiftFromModal() {
+      const dateStr = document.getElementById("modalDateStr").value;
+      const shiftKey = document.getElementById("modalShiftKey").value;
+      const memberId = document.getElementById("modalMemberSelect").value;
+      const notes = document.getElementById("modalNotes").value.trim();
+
+      if (!dateStr || !memberId) return;
+
+      if (shiftKey) {
+        const existing = getEffectiveShiftsForDate(dateStr).find(s => s.key === shiftKey);
+        if (existing) {
+          upsertDayOverride(dateStr, existing, {
+            memberId,
+            team: modalSelectedTeam,
+            window: modalSelectedWindow,
+            notes
+          });
+        }
+      } else {
+        // Clear any previous override for this member on this date
+        state.overrides = state.overrides.filter(o => !(o.date === dateStr && o.memberId === memberId));
+        state.overrides.push({
+          id: "ov_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          date: dateStr,
+          memberId,
+          team: modalSelectedTeam,
+          window: modalSelectedWindow,
+          notes,
+          removed: false
+        });
+      }
+
+      saveState();
+      closeShiftModal();
+      renderCalendar();
+      showToast("Shift saved");
+    }
+
+    function removeOrClearDayShift() {
+      const dateStr = document.getElementById("modalDateStr").value;
+      const shiftKey = document.getElementById("modalShiftKey").value;
+      if (!dateStr || !shiftKey) return;
+
+      const existing = getEffectiveShiftsForDate(dateStr).find(s => s.key === shiftKey);
+      if (!existing) return;
+
+      state.overrides = state.overrides.filter(o => o.id !== existing.key && !(o.date === dateStr && o.memberId === existing.memberId));
+
+      if (existing.isPermanentBase) {
+        state.overrides.push({
+          id: "ov_off_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+          date: dateStr,
+          memberId: existing.memberId,
+          removed: true
+        });
+      }
+
+      saveState();
+      closeShiftModal();
+      renderCalendar();
+      showToast("Shift removed for this day");
+    }
+
+    // --- Auto Shift Rotation Engine ---
+    function openAutoRotationModal() {
+      const backdrop = document.getElementById("autoRotateModalBackdrop");
+      backdrop.classList.remove("hidden");
+      backdrop.classList.add("flex");
+    }
+
+    function closeAutoRotationModal() {
+      const backdrop = document.getElementById("autoRotateModalBackdrop");
+      backdrop.classList.add("hidden");
+      backdrop.classList.remove("flex");
+    }
+
+    function clearNonPermanentShifts() {
+      state.overrides = state.overrides.filter(o => o.removed);
+      saveState();
+      closeAutoRotationModal();
+      renderCalendar();
+      showToast("Cleared all non-fixed shifts");
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function runAutoShiftRotation() {
+      const cadenceWeeks = parseInt(document.getElementById("rotateCadenceSelect").value, 10) || 1;
+      const scope = document.getElementById("rotateScopeSelect").value;
+      const targetTeamOption = document.getElementById("rotateTeamSelect").value;
+
+      let startDate, endDate;
+      if (scope === "CURRENT_WEEK") {
+        startDate = getStartOfWeek(currentWeekAnchor);
+        endDate = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate() + 6);
+      } else if (viewMode === "WEEK") {
+        startDate = getStartOfWeek(currentWeekAnchor);
+        endDate = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate() + 6);
+      } else {
+        startDate = new Date(currentYear, currentMonth, 1);
+        endDate = new Date(currentYear, currentMonth + 1, 0);
+      }
+
+      const teamsToRotate = targetTeamOption === "BOTH" ? ["L1 / L2", "Field"] : [targetTeamOption];
+
+      // Group target weekdays (Mon-Fri) into rotation blocks of cadenceWeeks
+      const epochMonday = new Date(2026, 0, 5); // Reference Monday
+      const blockMap = new Map();
+
+      for (let dt = new Date(startDate); dt <= endDate; dt.setDate(dt.getDate() + 1)) {
+        const dow = dt.getDay();
+        if (dow === 0 || dow === 6) continue; // Skip weekends
+        const dateStr = formatDateKey(dt);
+        const daysSinceEpoch = Math.floor((dt - epochMonday) / (1000 * 60 * 60 * 24));
+        const weekIndex = Math.floor(daysSinceEpoch / 7);
+        const blockIndex = Math.floor(weekIndex / cadenceWeeks);
+
+        if (!blockMap.has(blockIndex)) blockMap.set(blockIndex, []);
+        blockMap.get(blockIndex).push(dateStr);
+      }
+
+      // Remove existing non-fixed overrides in target dates for selected teams
+      const targetDateSet = new Set();
+      blockMap.forEach(dates => dates.forEach(d => targetDateSet.add(d)));
+
+      state.overrides = state.overrides.filter(o => {
+        if (!targetDateSet.has(o.date)) return true;
+        if (o.removed) return true;
+        const member = state.members.find(m => m.id === o.memberId);
+        const team = o.team || (member ? member.team : "");
+        return !teamsToRotate.includes(team);
+      });
+
+      const sortedBlocks = Array.from(blockMap.keys()).sort((a, b) => a - b);
+
+      teamsToRotate.forEach(team => {
+        const flexibleMembers = shuffleArray(
+          state.members.filter(m => m.team === team && !m.permanentShift)
+        );
+        if (flexibleMembers.length === 0) return;
+
+        sortedBlocks.forEach((blockIdx, step) => {
+          const blockDates = blockMap.get(blockIdx);
+          const rotatedRoster = flexibleMembers.map((_, idx) =>
+            flexibleMembers[(idx + step) % flexibleMembers.length]
+          );
+
+          if (team === "Field") {
+            // Field Team rule: 2 on 8am - 4pm, 3 on 10am - 6pm
+            rotatedRoster.forEach((member, idx) => {
+              const win = idx < 2 ? "8am - 4pm" : "10am - 6pm";
+              blockDates.forEach(dateStr => {
+                state.overrides.push({
+                  id: "ov_rot_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+                  date: dateStr,
+                  memberId: member.id,
+                  team: "Field",
+                  window: win,
+                  notes: "",
+                  removed: false
+                });
+              });
+            });
+          } else {
+            // L1 / L2 Team rule: distribute flexible members across regular windows
+            const windows = REGULAR_TEAM_WINDOWS["L1 / L2"];
+            rotatedRoster.forEach((member, idx) => {
+              const win = windows[idx % windows.length];
+              blockDates.forEach(dateStr => {
+                state.overrides.push({
+                  id: "ov_rot_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+                  date: dateStr,
+                  memberId: member.id,
+                  team: "L1 / L2",
+                  window: win,
+                  notes: "",
+                  removed: false
+                });
+              });
+            });
+          }
+        });
+      });
+
+      saveState();
+      closeAutoRotationModal();
+      renderCalendar();
+      showToast("Auto shift rotation generated");
+    }
+
+    // --- Export / Import JSON Backup ---
+    function exportScheduleJSON() {
+      const dataStr = JSON.stringify(state, null, 2);
+      const blob = new Blob([dataStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `ETG_Shift_Schedule_Backup_${formatDateKey(new Date())}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Schedule backup exported");
+    }
+
+    function importScheduleJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (Array.isArray(parsed.members) && Array.isArray(parsed.overrides)) {
+            state = parsed;
+            saveState();
+            renderRoster();
+            renderCalendar();
+            showToast("Schedule backup restored");
+          } else {
+            showToast("Invalid schedule JSON format");
+          }
+        } catch (err) {
+          showToast("Could not parse JSON file");
+        }
+        event.target.value = "";
+      };
+      reader.readAsText(file);
+    }
+
+    // --- Utilities ---
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0", "translate-y-3");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-3");
+      }, 2800);
+    }
+
+    // Expose functions globally for inline HTML event handlers
+    window.openGitHubConfigModal = openGitHubConfigModal;
+    window.closeGitHubConfigModal = closeGitHubConfigModal;
+    window.saveGitHubConfig = saveGitHubConfig;
+    window.disconnectGitHub = disconnectGitHub;
+    window.pullFromGitHub = pullFromGitHub;
+    window.openAutoRotationModal = openAutoRotationModal;
+    window.closeAutoRotationModal = closeAutoRotationModal;
+    window.runAutoShiftRotation = runAutoShiftRotation;
+    window.clearNonPermanentShifts = clearNonPermanentShifts;
+    window.exportScheduleJSON = exportScheduleJSON;
+    window.importScheduleJSON = importScheduleJSON;
+    window.addTeamMember = addTeamMember;
+    window.syncPermanentShiftDropdown = syncPermanentShiftDropdown;
+    window.selectNewColor = selectNewColor;
+    window.openEditMemberModal = openEditMemberModal;
+    window.closeMemberModal = closeMemberModal;
+    window.saveMemberEdit = saveMemberEdit;
+    window.selectEditMemberColor = selectEditMemberColor;
+    window.removeTeamMember = removeTeamMember;
+    window.setMemberFilter = setMemberFilter;
+    window.navigatePeriod = navigatePeriod;
+    window.goToToday = goToToday;
+    window.setViewMode = setViewMode;
+    window.setTeamFilter = setTeamFilter;
+    window.openCreateShiftModal = openCreateShiftModal;
+    window.openEditShiftModal = openEditShiftModal;
+    window.closeShiftModal = closeShiftModal;
+    window.selectModalTeam = selectModalTeam;
+    window.saveShiftFromModal = saveShiftFromModal;
+    window.removeOrClearDayShift = removeOrClearDayShift;
+    window.executeShiftSwap = executeShiftSwap;
+
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
